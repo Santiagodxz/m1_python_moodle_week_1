@@ -1,27 +1,28 @@
-#crear la variable "nombre" y almacenar el dato que ingrese el usuario
-nombre = input("Ingrese el nombre del producto: ")
+# Se crea un ciclo While para calcular varios productos si el usuario desea hacerlo
+while True:
+    #Se pide el nombre del producto
+    nombre = input("Ingresa el nombre del producto: ")
+    #Se pide el precio del producto
+    precio = float(input("Ingresa el precio del producto: "))
+    #Ciclo While en el que si el usuario ingresa un valor negativo, sale error y vuelve a preguntar
+    while precio < 0:
+        print("Error: Intentalo de nuevo")
+        precio = float(input("Ingresa el precio del producto: "))
+    #Se pide la cantidad
+    cantidad = int(input("Ingresa la cantidad: "))
+    #Ciclo While en el que si el usuario ingresa un valor negativo, sale error y vuelve a preguntar
+    while cantidad < 0:
+        print("Error: Intentalo de nuevo")
+        cantidad = int(input("Ingresa la cantidad: "))
+    #Se calcula el valor total del producto ingresado
+    costo_total = precio * cantidad
 
-#crear la variable "precio" y almacenar el dato que ingrese el usuario
-precio = float(input("Ingrese el precio del producto: "))
+    #Imprime nombre, precio, cantidad y valor total del producto ingresado
+    print(f"Producto ingresado: {nombre} | Precio unitario: {precio} | Cantidad: {cantidad} | Valor total: {costo_total}")
 
-#verificar que el usuario ingrese un precio válido
-while precio <= 0.0 :
-    print("Ingrese un precio válido")
-    precio = float(input("Ingrese el precio del producto: "))
+    #Pregunta al usuario si desea registrar otro producto, si no, sale del bucle
+    go_on = input("Desea agregar otro producto? (s/n): ").lower()
+    if go_on != 's':
+        break
 
-#crear la variable "cantidad" y almacenar el dato que ingrese el usuario
-cantidad = int(input("Ingrese la cantidad: "))
-
-#verificar que el usuario ingrese una cantidad válida
-while cantidad <= 0 :
-    print("Ingrese una cantidad válida")
-    cantidad = int(input("Ingrese la cantidad: "))
-
-#crear una variable "costo_total" con el valor total del producto
-costo_total = precio * cantidad
-
-#imprimir el mensaje que se muestra con la descripcion de cada variable y el costo total
-print(f"Producto ingresado: {nombre} | Precio unitario: {precio} | Cantidad: {cantidad} | Valor total: {costo_total}")
-
-
-#El programa toma el nombre de un producto con su precio y la cantidad que se va a almacenar, finalmente muestra el valor total del producto según la cantidad almacenada.
+#El programa calcula el costo total de un producto ingresado por el usuario en el cual se multiplica su precio por la cantidad, al final se da toda la informacion y si el usuario desea puede ingresar otro producto para hacer el calculo
